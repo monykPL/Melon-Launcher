@@ -1,5 +1,4 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
 body {
   font-family: "Pixelify Sans", monospace;
   color: #eee;
@@ -38,7 +37,7 @@ body:has(.btn:hover)::before { transform: scale(1.08); }
 .tworcy     { grid-area: t; }
 .kontakt    { grid-area: k; }
 
-.logo { grid-area: logo; justify-self: center; transition: transform .15s; }
+.logo { grid-area: logo; justify-self: center; transition: transform .35s ease; }
 .logo img { display: block; width: 120px; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px rgba(255,255,255,.35)); }
 .logo:hover { transform: scale(1.12) rotate(-4deg); }
 
@@ -56,13 +55,13 @@ body:has(.btn:hover)::before { transform: scale(1.08); }
   background-blend-mode: screen;
   border: 2px solid #111;
   box-shadow: inset 2px 2px 0 #999, inset -2px -4px 0 #3d3d3d;
-  transition: transform .15s ease, background-size .3s ease;
+  outline: 3px solid transparent;
+  transition: transform .35s ease, background-size .5s ease, outline-color .35s, color .35s;
 }
 .btn:hover, .btn:focus-visible {
   transform: scale(1.1);
   background-size: 700px;
-  outline: 3px solid #fff;
-  outline-offset: 0;
+  outline-color: #fff;
   color: #ffffa0;
 }
 
@@ -108,14 +107,16 @@ h1 { font-size: 46px; line-height: 1.1; margin-bottom: 14px; text-shadow: 4px 4p
 .karta {
   border: 3px solid #555; box-shadow: 0 14px 34px rgba(0,0,0,.75);
   transform: translate(var(--x, 0px), var(--y, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, -10deg));
-  transition: transform .25s ease-out, scale .35s;
+  transition: transform .45s ease-out, scale .45s;
 }
-.klient { position: relative; z-index: 4; background: url("ziemia.png"); }
-.foto { position: absolute; inset: 0; background: #000 center / cover; }
-.f1 { z-index: 3; --x: 42px; --y: -32px; }
+.klient { position: relative; z-index: 4; }
+.karta img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.foto { position: absolute; inset: 0; background: #000; }
+.f1 { z-index: 3; --x: 70px; --y: -56px; }
 .f2 { z-index: 2; --x: 84px; --y: -64px; }
 .f3 { z-index: 1; --x: 126px; --y: -96px; }
-.karta.przod { z-index: 5; scale: 1.04; }
+.karta.przod { z-index: 5; scale: 1.04; animation: wysun .45s ease; }
+@keyframes wysun { from { filter: brightness(.45); } }
 .tytul { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: rgba(0,0,0,.55); font-size: 20px; }
 .tytul img { width: 28px; }
 .okno { margin-left: auto; letter-spacing: 6px; }
@@ -187,7 +188,8 @@ footer { text-align: center; padding: 32px 16px 48px; }
   .graj { grid-column: span 6; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before { animation: none !important; transition: none !important; }
-}
 body.wczytuje .wejscie, body.wczytuje .widok { animation-play-state: paused; }
+
+/* łagodne pojawienie strony po ekranie ładowania */
+.pasek, main, footer { transition: opacity 1.2s ease; }
+body.wczytuje .pasek, body.wczytuje main, body.wczytuje footer { opacity: 0; }

@@ -29,6 +29,31 @@ $(".flaga").addEventListener("click", () => {
   }, 250);
 });
 
+// płynne przewijanie (działa też, gdy system ma wyłączone animacje)
+let lot;
+function lec(cel) {
+  cancelAnimationFrame(lot);
+  const start = scrollY, t0 = performance.now();
+  const meta = Math.max(0, Math.min(cel, document.documentElement.scrollHeight - innerHeight));
+  (function krok(t) {
+    const p = Math.min(1, Math.max(0, (t - t0) / 900));
+    const e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    scrollTo(0, start + (meta - start) * e);
+    if (p < 1) lot = requestAnimationFrame(krok);
+  })(t0);
+}
+addEventListener("wheel", () => cancelAnimationFrame(lot), { passive: true });
+addEventListener("touchstart", () => cancelAnimationFrame(lot), { passive: true });
+$$('a[href="#kontakt"]').forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  lec(document.documentElement.scrollHeight);
+}));
+$$('a[href="#start"]').forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  if (location.hash && location.hash !== "#start") location.hash = "start";
+  else lec(0);
+}));
+
 // płynne przełączanie trybów
 let czas;
 function pokaz() {
@@ -45,7 +70,7 @@ function pokaz() {
       nowy.classList.add("aktywny");
     }, 200);
   }
-  scrollTo({ top: 0, behavior: "smooth" });
+  lec(0);
 }
 addEventListener("hashchange", pokaz);
 pokaz();
@@ -78,7 +103,6 @@ scena.addEventListener("pointerleave", () => {
   naWierzch($(".klient"));
   $$(".karta").forEach(k => { k.style.removeProperty("--rx"); k.style.removeProperty("--ry"); });
 });
-$("#suwak").addEventListener("input", e => $("#ram").textContent = e.target.value);
 
 // film, pobieranie, discord
 $(".miniatura").addEventListener("click", () => {
@@ -98,7 +122,7 @@ $(".discord").addEventListener("click", () => {
 // ekran ładowania (znika nawet, gdy któryś plik się zawiesi)
 (() => {
   const ekran = $("#ladowanie"), pasek = $("#ladowanie span");
-  const pliki = ["melon.png", "tlo.jpg", "ziemia.png"];
+  const pliki = ["melon.png", "tlo.jpg", "klient1.jpg", "klient2.jpg"];
   let gotowe = 0, skonczone = false;
   function koniec() {
     if (skonczone) return;
