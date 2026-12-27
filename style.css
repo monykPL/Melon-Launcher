@@ -12,7 +12,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background: url("tlo.png") center / cover;
+  background: url("tlo.jpg") center / cover;
   z-index: -1;
   transition: transform .5s ease;
 }
@@ -52,7 +52,7 @@ body:has(.btn:hover)::before { transform: scale(1.08); }
   text-decoration: none;
   color: #e8e8e8;
   text-shadow: 2px 2px 0 #333;
-  background: #636363 url("tlo.png") center / 400px;
+  background: #636363 url("tlo.jpg") center / 400px;
   background-blend-mode: screen;
   border: 2px solid #111;
   box-shadow: inset 2px 2px 0 #999, inset -2px -4px 0 #3d3d3d;
@@ -100,21 +100,22 @@ body.zmiana [data-en] { opacity: 0; }
 .pojawia { opacity: 0; transform: translateY(40px); transition: opacity .7s, transform .7s; }
 .pojawia.widac { opacity: 1; transform: none; }
 
-/* wygląd klienta i zdjęcia za nim */
-.scena { position: relative; max-width: 760px; margin: 40px auto 90px; perspective: 1100px; }
+/* napisy, wygląd klienta i stos zdjęć za nim */
+.bohater { display: grid; grid-template-columns: 2fr 3fr; gap: 30px; align-items: center; min-height: 560px; margin-bottom: 40px; }
+h1 { font-size: 46px; line-height: 1.1; margin-bottom: 14px; text-shadow: 4px 4px 0 #000; }
+.opis p { font-size: 22px; line-height: 1.5; text-shadow: 2px 2px 0 #000; }
+.scena { position: relative; margin: 100px 130px 0 0; perspective: 1400px; }
 .karta {
-  border: 3px solid #111; box-shadow: 0 18px 40px rgba(0,0,0,.7);
-  transform: translate(var(--x, 0), var(--y, 0)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform .25s ease-out;
+  border: 3px solid #555; box-shadow: 0 14px 34px rgba(0,0,0,.75);
+  transform: translate(var(--x, 0px), var(--y, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, -10deg));
+  transition: transform .25s ease-out, scale .35s;
 }
-.klient { position: relative; z-index: 2; background: url("ziemia.png"); }
-.foto { position: absolute; width: 72%; height: 82%; background: #000 center / cover; z-index: 1; }
-.f1 { left: 0; top: 0; --x: -90px; --y: -35px; }
-.f2 { right: 0; top: 0; --x: 90px; --y: -20px; }
-.f3 { left: 14%; bottom: 0; --y: 60px; }
-.karta.przod { z-index: 3; }
-.foto.przod { scale: 1.06; }
-.foto { transition: transform .25s ease-out, scale .35s; }
+.klient { position: relative; z-index: 4; background: url("ziemia.png"); }
+.foto { position: absolute; inset: 0; background: #000 center / cover; }
+.f1 { z-index: 3; --x: 42px; --y: -32px; }
+.f2 { z-index: 2; --x: 84px; --y: -64px; }
+.f3 { z-index: 1; --x: 126px; --y: -96px; }
+.karta.przod { z-index: 5; scale: 1.04; }
 .tytul { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: rgba(0,0,0,.55); font-size: 20px; }
 .tytul img { width: 28px; }
 .okno { margin-left: auto; letter-spacing: 6px; }
@@ -137,7 +138,7 @@ h2 { margin-bottom: 14px; }
 
 /* film */
 .miniatura { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #000; }
-.miniatura img { display: block; width: 100%; filter: brightness(1); transition: filter .3s; }
+.czarne { display: block; width: 100%; aspect-ratio: 854 / 610; background: #000; border: 3px solid #555; transition: border-color .3s; }
 .play {
   position: absolute; left: 41.1%; top: 38%; width: 17.6%; height: 25.8%;
   background: #0b7a3b;
@@ -148,7 +149,7 @@ h2 { margin-bottom: 14px; }
   content: ""; position: absolute; left: 37%; top: 33%; width: 34%; height: 34%;
   background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
-.miniatura:hover img, .miniatura:focus-visible img { filter: brightness(.45); }
+.miniatura:hover .czarne, .miniatura:focus-visible .czarne { border-color: #222; }
 .miniatura:hover .play, .miniatura:focus-visible .play { background: #22d46a; transform: scale(1.08); }
 .film iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
 
@@ -168,6 +169,9 @@ footer { text-align: center; padding: 32px 16px 48px; }
 @media (max-width: 1220px) {
   .pasek { flex-wrap: wrap; padding-top: 66px; }
 }
+@media (max-width: 900px) {
+  .bohater { grid-template-columns: 1fr; }
+}
 @media (max-width: 640px) {
   .pasek { padding: 62px 8px 10px; }
   .menu { grid-template-columns: 1fr 64px 1fr; gap: 10px 6px; width: 100%; }
@@ -175,8 +179,9 @@ footer { text-align: center; padding: 32px 16px 48px; }
   .btn { font-size: 15px; height: 40px; }
   .login { width: 170px; }
   .instalacja { grid-template-columns: 1fr; }
-  .scena { margin: 30px 24px 80px; }
-  .f1 { --x: -16px; } .f2 { --x: 16px; }
+  .scena { margin: 60px 40px 0 0; }
+  .f1 { --x: 12px; --y: -16px; } .f2 { --x: 24px; --y: -32px; } .f3 { --x: 36px; --y: -48px; }
+  h1 { font-size: 30px; }
   .siatka { padding: 10px; gap: 8px; }
   .mc { grid-column: span 3; }
   .graj { grid-column: span 6; }
@@ -185,3 +190,4 @@ footer { text-align: center; padding: 32px 16px 48px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation: none !important; transition: none !important; }
 }
+body.wczytuje .wejscie, body.wczytuje .widok { animation-play-state: paused; }

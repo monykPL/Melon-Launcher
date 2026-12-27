@@ -71,7 +71,7 @@ scena.addEventListener("pointermove", e => {
   const r = scena.getBoundingClientRect();
   const x = (e.clientX - r.left) / r.width - .5;
   const y = (e.clientY - r.top) / r.height - .5;
-  k.style.setProperty("--ry", x * 18 + "deg");
+  k.style.setProperty("--ry", x * 18 - 6 + "deg");
   k.style.setProperty("--rx", -y * 18 + "deg");
 });
 scena.addEventListener("pointerleave", () => {
@@ -94,3 +94,29 @@ $(".discord").addEventListener("click", () => {
   if (!DISCORD) return dymek("Discord wkrótce", "Discord coming soon");
   window.open(DISCORD, "_blank", "noopener");
 });
+
+// ekran ładowania (znika nawet, gdy któryś plik się zawiesi)
+(() => {
+  const ekran = $("#ladowanie"), pasek = $("#ladowanie span");
+  const pliki = ["melon.png", "tlo.jpg", "ziemia.png"];
+  let gotowe = 0, skonczone = false;
+  function koniec() {
+    if (skonczone) return;
+    skonczone = true;
+    pasek.style.width = "100%";
+    setTimeout(() => {
+      ekran.classList.add("koniec");
+      document.body.classList.remove("wczytuje");
+    }, 500);
+  }
+  pliki.forEach(plik => {
+    const obraz = new Image();
+    obraz.onload = obraz.onerror = () => {
+      gotowe++;
+      pasek.style.width = gotowe / pliki.length * 90 + "%";
+      if (gotowe === pliki.length) setTimeout(koniec, 500);
+    };
+    obraz.src = plik;
+  });
+  setTimeout(koniec, 5000);
+})();

@@ -4,10 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MelonLauncher</title>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+#ladowanie{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:opacity .5s,visibility .5s;animation:awaria 0s 8s forwards}
+#ladowanie img{width:160px;height:auto;filter:drop-shadow(0 0 3px #fff)}
+#ladowanie div{width:260px;height:14px;border:2px solid #fff;padding:2px}
+#ladowanie span{display:block;height:100%;width:8%;background:#fff;transition:width .4s}
+#ladowanie.koniec{opacity:0;visibility:hidden}
+@keyframes awaria{to{visibility:hidden}}
+</style>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="wczytuje">
+<div id="ladowanie" role="status" aria-label="Ładowanie"><img src="melon.png" alt=""><div><span></span></div></div>
 <header class="pasek">
   <button class="flaga pl" type="button" aria-label="Zmień język / Change language"></button>
   <nav class="menu">
@@ -23,7 +32,12 @@
 <main>
   <div class="widok aktywny" id="start">
     <!-- WYGLĄD KLIENTA + zdjęcia za nim -->
-    <section class="scena wejscie">
+    <div class="bohater wejscie">
+    <div class="opis">
+      <h1 data-en="CLIENT INSTALLER">INSTALATOR KLIENTA</h1>
+      <p data-en="Forget about performance problems for good. Play Minecraft 26.4.1 and older with MelonLauncher now!">Zapomnij o problemach z wydajnością na zawsze. Zagraj już teraz z MelonLauncher w Minecraft 26.4.1 i starsze!</p>
+    </div>
+    <section class="scena">
       <!-- żeby dodać zdjęcie: style="background-image:url('foto1.png')" -->
       <div class="karta foto f1"></div>
       <div class="karta foto f2"></div>
@@ -32,7 +46,7 @@
         <div class="tytul"><img src="melon.png" alt=""> MelonLauncher <span class="okno">_ □ ✕</span></div>
         <div class="siatka">
           <label class="pole"><span><span data-en="Allocated memory">Przydzielona pamięć</span>: <b id="ram">4096</b> MB</span><input type="range" id="suwak" min="1024" max="16384" step="512" value="4096"></label>
-          <label class="pole"><span data-en="Version">Wersja</span><select><option>1.20.6-optifine</option><option>1.19.2-optifine</option><option>1.16.5</option><option>1.8.9</option></select></label>
+          <label class="pole"><span data-en="Version">Wersja</span><select><option>26.4.1</option><option>1.20.6-optifine</option><option>1.19.2-optifine</option><option>1.16.5</option><option>1.8.9</option></select></label>
           <label class="pole"><span data-en="Pre-launch command">Komenda przed startem</span><input type="text"></label>
           <label class="pole"><span data-en="JVM arguments">Argumenty JVM</span><input type="text"></label>
           <span class="mc" data-en="FPS Boost: ON">Boost FPS: WŁ.</span>
@@ -47,6 +61,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <section class="instalacja pojawia">
       <div class="panel">
@@ -62,7 +77,7 @@
       </div>
       <div class="film">
         <button class="miniatura" type="button" aria-label="Odtwórz film / Play video">
-          <img src="miniatura.jpg" alt=""><span class="play"></span>
+          <span class="czarne"></span><span class="play"></span>
         </button>
       </div>
     </section>
