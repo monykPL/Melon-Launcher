@@ -1,0 +1,105 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Pixelify Sans", monospace;
+  color: #eee;
+  background: #1d1d1f;
+  min-height: 100vh;
+}
+
+/* tło strony */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("tlo.png") center / cover;
+  z-index: -1;
+  transition: transform .5s ease;
+}
+/* przybliżenie tła po najechaniu na przycisk */
+body:has(.btn:hover)::before { transform: scale(1.08); }
+
+/* pasek zostaje na górze przy scrollowaniu */
+.pasek {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 10px 16px 16px;
+  background: linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.3)), url("tlo.png") center top / cover;
+  box-shadow: 0 6px 14px rgba(0,0,0,.6);
+}
+.menu {
+  display: grid;
+  grid-template-columns: 243px 100px 243px;
+  grid-template-areas: "s logo t" "l logo k";
+  gap: 28px 12px;
+  align-items: center;
+}
+.statystyki { grid-area: s; }
+.launcher   { grid-area: l; }
+.tworcy     { grid-area: t; }
+.kontakt    { grid-area: k; }
+
+.logo { grid-area: logo; justify-self: center; transition: transform .15s; }
+.logo img { display: block; width: 120px; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px rgba(255,255,255,.35)); }
+.logo:hover { transform: scale(1.12) rotate(-4deg); }
+
+/* przyciski jak w Minecrafcie */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  font-size: 22px;
+  text-decoration: none;
+  color: #e8e8e8;
+  text-shadow: 2px 2px 0 #333;
+  background: #636363 url("tlo.png") center / 400px;
+  background-blend-mode: screen;
+  border: 2px solid #111;
+  box-shadow: inset 2px 2px 0 #999, inset -2px -4px 0 #3d3d3d;
+  transition: transform .15s ease, background-size .3s ease;
+}
+.btn:hover, .btn:focus-visible {
+  transform: scale(1.1);
+  background-size: 700px;
+  outline: 3px solid #fff;
+  outline-offset: 0;
+  color: #ffffa0;
+}
+
+.login { position: absolute; top: 10px; right: 16px; width: 270px; }
+
+.flaga {
+  position: absolute;
+  top: 10px; left: 16px;
+  width: 46px; height: 46px;
+  background: linear-gradient(#f4f4f4 50%, #cc0000 50%);
+  border: 3px solid #777;
+}
+
+main { max-width: 800px; margin: 0 auto; padding: 32px 16px; }
+section {
+  min-height: 320px;
+  margin-bottom: 24px;
+  padding: 24px;
+  background: rgba(0,0,0,.55);
+  border: 2px solid #555;
+  scroll-margin-top: 170px;
+}
+h2 { margin-bottom: 12px; }
+
+/* węższe ekrany */
+@media (max-width: 1220px) {
+  .pasek { flex-wrap: wrap; padding-top: 66px; }
+}
+@media (max-width: 640px) {
+  .pasek { padding: 62px 8px 10px; }
+  .menu { grid-template-columns: 1fr 64px 1fr; gap: 10px 6px; width: 100%; }
+  .logo img { width: 68px; }
+  .btn { font-size: 15px; height: 40px; }
+  .login { width: 170px; }
+  section { scroll-margin-top: 180px; }
+}
