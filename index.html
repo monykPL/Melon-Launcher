@@ -3,30 +3,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Strona główna</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>MelonLauncher</title>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="pasek">
-  <span class="flaga" role="img" aria-label="Polski"></span>
+  <button class="flaga pl" type="button" aria-label="Zmień język / Change language"></button>
   <nav class="menu">
-    <a class="btn statystyki" href="#statystyki">Statystyki</a>
-    <a class="btn launcher" href="#launcher">Launcher</a>
-    <a class="logo" href="#" aria-label="Na górę"><img src="melon.png" alt="Melon w czapce Mikołaja"></a>
-    <a class="btn tworcy" href="#tworcy">Dla twórców</a>
-    <a class="btn kontakt" href="#kontakt">Kontakt↓</a>
+    <a class="btn statystyki" href="#statystyki" data-en="Statistics">Statystyki</a>
+    <a class="btn launcher" href="#start">Launcher</a>
+    <a class="logo" href="#start" aria-label="MelonLauncher"><img src="melon.png" alt=""></a>
+    <a class="btn tworcy" href="#tworcy" data-en="For creators">Dla twórców</a>
+    <a class="btn kontakt" href="#kontakt" data-en="Contact↓">Kontakt↓</a>
   </nav>
-  <a class="btn login" href="#logowanie">Zaloguj się</a>
+  <a class="btn login" href="#logowanie" data-en="Log in">Zaloguj się</a>
 </header>
 
 <main>
-  <section id="statystyki"><h2>Statystyki</h2><p>Tu wpisz statystyki serwera.</p></section>
-  <section id="launcher"><h2>Launcher</h2><p>Tu dodaj link do pobrania launchera.</p></section>
-  <section id="tworcy"><h2>Dla twórców</h2><p>Tu opisz zasady dla twórców.</p></section>
-  <section id="logowanie"><h2>Zaloguj się</h2><p>Tu pojawi się logowanie.</p></section>
-  <section id="kontakt"><h2>Kontakt</h2><p>Tu wpisz e-mail lub Discorda.</p></section>
+  <div class="widok aktywny" id="start">
+    <!-- WYGLĄD KLIENTA + zdjęcia za nim -->
+    <section class="scena wejscie">
+      <!-- żeby dodać zdjęcie: style="background-image:url('foto1.png')" -->
+      <div class="karta foto f1"></div>
+      <div class="karta foto f2"></div>
+      <div class="karta foto f3"></div>
+      <div class="karta klient przod">
+        <div class="tytul"><img src="melon.png" alt=""> MelonLauncher <span class="okno">_ □ ✕</span></div>
+        <div class="siatka">
+          <label class="pole"><span><span data-en="Allocated memory">Przydzielona pamięć</span>: <b id="ram">4096</b> MB</span><input type="range" id="suwak" min="1024" max="16384" step="512" value="4096"></label>
+          <label class="pole"><span data-en="Version">Wersja</span><select><option>1.20.6-optifine</option><option>1.19.2-optifine</option><option>1.16.5</option><option>1.8.9</option></select></label>
+          <label class="pole"><span data-en="Pre-launch command">Komenda przed startem</span><input type="text"></label>
+          <label class="pole"><span data-en="JVM arguments">Argumenty JVM</span><input type="text"></label>
+          <span class="mc" data-en="FPS Boost: ON">Boost FPS: WŁ.</span>
+          <span class="mc" data-en="Mods…">Mody…</span>
+          <span class="mc" data-en="Skins and capes">Skiny i peleryny</span>
+          <span class="mc" data-en="Server list">Lista serwerów</span>
+          <span class="mc" data-en="Screenshots">Zrzuty ekranu</span>
+          <span class="mc" data-en="Auto updates">Auto-aktualizacje</span>
+          <span class="mc" data-en="Repair…">Napraw…</span>
+          <span class="mc" data-en="Copy logs">Kopiuj logi</span>
+          <span class="mc graj" data-en="Play">Graj</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="instalacja pojawia">
+      <div class="panel">
+        <h2 data-en="How to install MelonLauncher">Jak zainstalować MelonLauncher</h2>
+        <ol>
+          <li><b data-en="Download the installer.">Pobierz instalator.</b> <span data-en="Click the Download button below and save the file.">Kliknij przycisk „Pobierz” poniżej i zapisz plik.</span></li>
+          <li><b data-en="Run the file.">Uruchom plik.</b> <span data-en="Open your Downloads folder and double-click the installer.">Otwórz folder „Pobrane” i kliknij instalator dwa razy.</span></li>
+          <li><b data-en="Choose a folder.">Wybierz folder.</b> <span data-en="Keep the default location or pick your own, then click Install.">Zostaw domyślne miejsce albo wskaż własne i kliknij „Zainstaluj”.</span></li>
+          <li><b data-en="Set up the game.">Ustaw grę.</b> <span data-en="Pick a version and memory. 4096 MB is a good start if your PC has at least 8 GB of RAM.">Wybierz wersję i pamięć. 4096 MB to dobry początek, jeśli masz minimum 8 GB RAM.</span></li>
+          <li><b data-en="Play!">Graj!</b> <span data-en="Click Play. The first start may take longer while files download.">Kliknij „Graj”. Pierwsze uruchomienie może trwać dłużej, bo pobierają się pliki.</span></li>
+        </ol>
+        <button class="btn pobierz" type="button" data-en="Download">Pobierz</button>
+      </div>
+      <div class="film">
+        <button class="miniatura" type="button" aria-label="Odtwórz film / Play video">
+          <img src="miniatura.jpg" alt=""><span class="play"></span>
+        </button>
+      </div>
+    </section>
+
+    <p class="pozdrowienia pojawia" data-en="Greetings from monykPL and Merofiko. Have fun :D">Pozdrawiają monykPL i Merofiko. Miłej gry :D</p>
+  </div>
+
+  <div class="widok" id="statystyki"><div class="panel"><h2 data-en="Statistics">Statystyki</h2><p data-en="Coming soon.">Wkrótce.</p></div></div>
+  <div class="widok" id="tworcy"><div class="panel"><h2 data-en="For creators">Dla twórców</h2><p data-en="Coming soon.">Wkrótce.</p></div></div>
+  <div class="widok" id="logowanie"><div class="panel"><h2 data-en="Log in">Zaloguj się</h2><p data-en="Logging in will be available soon.">Logowanie będzie dostępne wkrótce.</p></div></div>
 </main>
+
+<footer id="kontakt" class="pojawia">
+  <h2 data-en="Contact">Kontakt</h2>
+  <div class="social">
+    <a class="btn" href="https://www.youtube.com/@monykoPL" target="_blank" rel="noopener">YouTube</a>
+    <a class="btn" href="https://www.tiktok.com/@monykpl" target="_blank" rel="noopener">TikTok</a>
+    <button class="btn discord" type="button">Discord</button>
+  </div>
+</footer>
+<div class="dymek" role="status"></div>
+<script src="script.js"></script>
 </body>
 </html>
