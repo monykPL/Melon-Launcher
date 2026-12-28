@@ -72,7 +72,14 @@ function pokaz() {
   }
   lec(0);
 }
+function zaznacz() {
+  let id = location.hash.slice(1) || "start";
+  if (id === "kontakt") return;
+  $$(".menu .btn").forEach(a => a.classList.toggle("wybrany", a.hash === "#" + id));
+}
 addEventListener("hashchange", pokaz);
+addEventListener("hashchange", zaznacz);
+zaznacz();
 pokaz();
 
 // pojawianie się przy scrollowaniu

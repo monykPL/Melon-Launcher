@@ -193,3 +193,39 @@ body.wczytuje .wejscie, body.wczytuje .widok { animation-play-state: paused; }
 /* łagodne pojawienie strony po ekranie ładowania */
 .pasek, main, footer { transition: opacity 1.2s ease; }
 body.wczytuje .pasek, body.wczytuje main, body.wczytuje footer { opacity: 0; }
+
+/* aktywna kategoria: wciśnięty, ciemny przycisk */
+.menu .btn.wybrany { background: #222; color: #aaa; border-color: #000; box-shadow: 6px -6px 10px rgba(0,0,0,.55); }
+.menu .btn.wybrany:hover { color: #fff; border-color: #000; }
+
+.pobierz { background: #2f8a45; }
+
+/* kontakt w kolorach serwisów */
+.social .btn { text-transform: uppercase; }
+.social .yt { background: #e80000; box-shadow: inset 0 6px 0 #ff5a5a, inset 0 -4px 0 #a80000; }
+.social .tt { background: #1c1c1c; border-color: #1c1c1c; box-shadow: -3px 0 0 #25f4ee, 3px 0 0 #fe2c55, inset 0 2px 0 #25f4ee, inset 0 -2px 0 #fe2c55; }
+.social .discord { background: #7b93ff; box-shadow: inset 0 6px 0 #a9b9ff, inset 0 -4px 0 #5865f2; }
+
+/* funkcje: trzy boxy w jednym */
+.funkcje { text-align: center; margin-top: 56px; }
+.funkcje > h2 { font-size: 32px; }
+.boxy { display: grid; grid-template-columns: repeat(3, 1fr); background: rgba(0,0,0,.55); border: 2px solid #555; border-radius: 16px; }
+.boxy article { padding: 24px; line-height: 1.5; }
+.boxy article + article { border-left: 2px solid #555; }
+.boxy h3 { margin-bottom: 10px; }
+@media (max-width: 800px) {
+  .boxy { grid-template-columns: 1fr; }
+  .boxy article + article { border-left: 0; border-top: 2px solid #555; }
+}
+
+/* zaokrąglony film */
+.miniatura, .czarne, .film iframe { border-radius: 22px; }
+.miniatura { overflow: hidden; }
+
+/* panel jak okno z Minecrafta */
+.gui {
+  min-height: 380px; margin-top: 24px; padding: 30px 36px;
+  background: #c6c6c6; color: #3f3f3f;
+  border: 4px solid #111; border-radius: 16px;
+  box-shadow: inset 8px 8px 0 #fff, inset -8px -8px 0 #555;
+}
