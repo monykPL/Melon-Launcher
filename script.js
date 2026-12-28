@@ -151,3 +151,18 @@ $(".discord").addEventListener("click", () => {
   });
   setTimeout(koniec, 5000);
 })();
+
+// gadająca postać
+const TEKSTY = [["Witaj!", "Hello!"], ["AŁA", "OUCH"], ["ZOSTAW MNIE", "LEAVE ME ALONE"],
+  ["POBIERZ JUŻ TERAZ", "DOWNLOAD NOW"], ["HEJKA", "HEY"], ["ZAPRASZAM NA DISCORDA", "JOIN OUR DISCORD"]];
+let poprzedni = -1, znikanie;
+$(".postac button").addEventListener("click", () => {
+  let i;
+  do { i = Math.floor(Math.random() * TEKSTY.length); } while (i === poprzedni);
+  poprzedni = i;
+  const mowa = $(".mowa");
+  mowa.textContent = TEKSTY[i][jezyk === "pl" ? 0 : 1];
+  mowa.classList.add("widac");
+  clearTimeout(znikanie);
+  znikanie = setTimeout(() => mowa.classList.remove("widac"), 2500);
+});
