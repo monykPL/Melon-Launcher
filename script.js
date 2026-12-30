@@ -1,7 +1,7 @@
-// === UZUPEŁNIJ, GDY BĘDZIESZ MIAŁ ===
-const YOUTUBE_ID = "";     // np. "abc123XYZ00" (to, co jest po v= w adresie filmu)
-const PLIK_DO_POBRANIA = ""; // np. "MelonLauncher.exe"
-const DISCORD = "";        // np. "https://discord.gg/twojkod"
+// === KONFIGURACJA ===
+const YOUTUBE_ID = ""; // np. "abc123XYZ00" (to, co jest po v= w adresie filmu)
+const PLIK_DO_POBRANIA = "https://github.com/monykPL/Melon-Launcher/releases/download/Pre-Relase/Melon.Launcher.exe";
+const DISCORD = "https://discord.gg/RDwVsa9fm";
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -16,7 +16,7 @@ function dymek(pl, en) {
 }
 
 // zmiana języka
-$$("[data-en]").forEach(e => e.dataset.pl = e.textContent);
+$$ ("[data-en]").forEach(e => e.dataset.pl = e.textContent);
 $(".flaga").addEventListener("click", () => {
   jezyk = jezyk === "pl" ? "en" : "pl";
   $(".flaga").classList.toggle("pl", jezyk === "pl");
@@ -24,7 +24,7 @@ $(".flaga").addEventListener("click", () => {
   document.documentElement.lang = jezyk;
   document.body.classList.add("zmiana");
   setTimeout(() => {
-    $$("[data-en]").forEach(e => e.textContent = e.dataset[jezyk]);
+    $$ ("[data-en]").forEach(e => e.textContent = e.dataset[jezyk]);
     document.body.classList.remove("zmiana");
   }, 250);
 });
@@ -44,6 +44,7 @@ function lec(cel) {
 }
 addEventListener("wheel", () => cancelAnimationFrame(lot), { passive: true });
 addEventListener("touchstart", () => cancelAnimationFrame(lot), { passive: true });
+
 $$('a[href="#kontakt"]').forEach(a => a.addEventListener("click", e => {
   e.preventDefault();
   lec(document.documentElement.scrollHeight);
@@ -117,10 +118,12 @@ $(".miniatura").addEventListener("click", () => {
   $(".film").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}?autoplay=1"
     title="MelonLauncher" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
 });
+
 $(".pobierz").addEventListener("click", () => {
   if (!PLIK_DO_POBRANIA) return dymek("Pobieranie będzie dostępne wkrótce", "Download coming soon");
   location.href = PLIK_DO_POBRANIA;
 });
+
 $(".discord").addEventListener("click", () => {
   if (!DISCORD) return dymek("Discord wkrótce", "Discord coming soon");
   window.open(DISCORD, "_blank", "noopener");
