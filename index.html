@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MelonLauncher</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+#ladowanie{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:opacity 1s,visibility 1s;animation:awaria 0s 8s forwards}
+#ladowanie img{width:160px;height:auto;filter:drop-shadow(0 0 3px #fff)}
+#ladowanie div{width:260px;height:14px;border:2px solid #fff;padding:2px}
+#ladowanie span{display:block;height:100%;width:8%;background:#fff;transition:width .4s}
+#ladowanie.koniec{opacity:0;visibility:hidden}
+@keyframes awaria{to{visibility:hidden}}
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="wczytuje">
+<div id="ladowanie" role="status" aria-label="Ładowanie"><img src="melon.png" alt=""><div><span></span></div></div>
+<header class="pasek">
+<button class="flaga pl" type="button" aria-label="Zmień język / Change language"></button>
+<nav class="menu">
+<a class="btn statystyki" href="#statystyki" data-en="Statistics">Statystyki</a>
+<a class="btn launcher" href="#start">Launcher</a>
+<a class="logo" href="#start" aria-label="MelonLauncher"><img src="melon.png" alt=""></a>
+<a class="btn tworcy" href="#grafika" data-en="Graphics">Grafika</a>
+<a class="btn kontakt" href="#kontakt" data-en="Contact↓">Kontakt↓</a>
+</nav>
+</header>
+<main>
+<div class="widok aktywny" id="start">
+<div class="bohater wejscie">
+<div class="opis">
+<h1 data-en="CLIENT LOOK">WYGLĄD KLIENTA</h1>
+<p data-en="Forget about performance problems for good. Download MelonLauncher now!">Zapomnij o problemach z wydajnością na zawsze. Pobierz już MelonLauncher!</p>
+</div>
+<section class="scena">
+<div class="karta klient przod"><img src="klient1.jpg" alt="Ekran główny MelonLauncher"></div>
+<div class="karta foto f1"><img src="klient2.jpg" alt="Ustawienia MelonLauncher"></div>
+</section>
+</div>
+<section class="instalacja pojawia">
+<div class="panel">
+<h2 data-en="How to install MelonLauncher">Jak zainstalować MelonLauncher</h2>
+<ol>
+<li><b data-en="Download the installer.">Pobierz instalator.</b> <span data-en="Click the Download button below and save the file.">Kliknij przycisk „Pobierz” poniżej i zapisz plik.</span></li>
+<li><b data-en="Run the file.">Uruchom plik.</b> <span data-en="Open your Downloads folder and double-click the installer.">Otwórz folder „Pobrane” i kliknij instalator dwa razy.</span></li>
+<li><b data-en="Set up the game.">Ustaw grę.</b> <span data-en="Pick a version and memory. 4096 MB is a good start if your PC has at least 8 GB of RAM.">Wybierz wersję i pamięć. 4096 MB to dobry początek, jeśli masz minimum 8 GB RAM.</span></li>
+<li><b data-en="Play!">Graj!</b> <span data-en="Click Play. The first start may take longer while files download.">Kliknij „Graj”. Pierwsze uruchomienie może trwać dłużej, bo pobierają się pliki.</span></li>
+</ol>
+<button class="btn pobierz" type="button" data-en="Download">Pobierz</button>
+</div>
+<div class="film">
+<button class="miniatura" type="button" aria-label="Odtwórz film / Play video">
+<span class="czarne"></span><span class="play"></span>
+</button>
+</div>
+</section>
+<section class="funkcje pojawia">
+<h2 data-en="Features">Funkcje</h2>
+<div class="boxy">
+<article>
+<h3 data-en="Launcher">Launcher</h3>
+<p data-en="The launcher is inspired by the Ogulniega launcher, with more features. Have a suggestion or something to tell us? Join our Discord with the button at the very bottom.">Launcher jest wzorowany na tematyce launchera Ogulniega, z większą ilością funkcji. Masz propozycję albo coś do napisania? Śmiało wejdź na nasz Discord, przycisk na samym dole.</p>
+</article>
+<article>
+<h3 data-en="Client">Klient</h3>
+<p data-en="The client is 100% human work. AI only made graphics and rendered the 3D characters.">Klient jest w 100% ludzkiej twórczości. AI tylko robiło grafiki i renderowanie postaci 3D.</p>
+</article>
+<article>
+<h3 data-en="Why does Defender block the program?">Dlaczego Defender blokuje program?</h3>
+<p data-en="Few people have downloaded this launcher so far, so it has not built up a reputation with Microsoft yet. The creator of Ogulniega said the same about the old launcher.">Ponieważ mało osób pobrało jeszcze ten launcher, więc nie ma on wyrobionej reputacji u Microsoftu. Tak samo mówił twórca Ogulniega o starym launcherze.</p>
+</article>
+</div>
+</section>
+<p class="pozdrowienia pojawia" data-en="Greetings from monykPL and Merofiko. Have fun :D">Pozdrawiają monykPL i Merofiko. Miłej gry :D</p>
+</div>
+<div class="widok" id="statystyki"><div class="panel"><h2 data-en="Statistics">Statystyki</h2><p data-en="Coming soon.">Wkrótce.</p></div></div>
+<div class="widok" id="grafika">
+<div class="gui">
+<h2 data-en="Full resolution graphics">Grafiki w pełnej rozdzielczości</h2>
+<!-- tu później dodasz grafiki -->
+</div>
+</div>
+</main>
+<footer id="kontakt" class="pojawia">
+<h2 data-en="Contact">Kontakt</h2>
+<div class="social">
+<a class="btn yt" href="https://www.youtube.com/@monykoPL" target="_blank" rel="noopener">YouTube</a>
+<a class="btn tt" href="https://www.tiktok.com/@monykpl" target="_blank" rel="noopener">TikTok</a>
+<a class="btn github" href="https://github.com/monykPL/Melon-Launcher" target="_blank" rel="noopener">GitHub</a>
+<button class="btn discord" type="button">Discord</button>
+</div>
+<div class="postac">
+<span class="mowa" role="status"></span>
+<button type="button" aria-label="monykPL"><img src="skin.png" alt="Skin monykPL"></button>
+</div>
+</footer>
+<div class="dymek" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
